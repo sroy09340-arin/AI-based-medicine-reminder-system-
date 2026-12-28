@@ -1,13 +1,5 @@
-from django.contrib import admin
-from django.urls import path, include
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-from accounts.views import RegisterView, MeView
-urlpatterns = [
- path('admin/', admin.site.urls),
- path('api/auth/register/', RegisterView.as_view(), name='register'),
- path('api/auth/login/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
- path('api/auth/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
- path('api/auth/me/', MeView.as_view(), name='me'),
- path('api/medicines/', include('medicines.urls')),
- path('api/reminders/', include('reminders.urls')),
-]
+from rest_framework.routers import DefaultRouter
+from .views import MedicineViewSet
+router = DefaultRouter()
+router.register('', MedicineViewSet, basename='medicine')
+urlpatterns = router.urls
