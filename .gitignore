@@ -1,0 +1,19 @@
+# secrets and local config
+.env
+
+# Node
+node_modules/
+dist/
+
+# Python / Django
+__pycache__/
+*.pyc
+venv/
+.venv/
+db.sqlite3
+staticfiles/
+*.joblib
+
+# editor / OS
+.vscode/
+.DS_Store
